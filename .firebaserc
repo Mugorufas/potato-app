@@ -1,0 +1,14 @@
+{
+  "projects": {
+    "default": "maize-farming-app"
+  },
+  "targets": {
+    "maize-farming-app": {
+      "hosting": {
+        "potato-app": [
+          "potato-farming-app"
+        ]
+      }
+    }
+  }
+}

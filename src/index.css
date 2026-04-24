@@ -1,0 +1,241 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+:root {
+  --primary-color: #8b5a2b; /* The dark green top header */
+  --header-bg: #2d2d2d; /* The very top bar dark gray bg */
+  --bg-color: #f2f2f2;
+  --card-bg: #ffffff;
+  --text-dark: #333333;
+  --text-light: #777777;
+  --text-white: #ffffff;
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.2);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Inter', sans-serif; background-color: var(--bg-color); color: var(--text-dark); }
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  width: 100%;
+  margin: 0;
+  background: var(--bg-color);
+  overflow-x: hidden;
+}
+.main-wrapper {
+  display: flex;
+  flex-direction: row;
+  flex: 1;
+  padding: 2rem;
+  gap: 2rem;
+}
+@media (max-width: 768px) {
+  .main-wrapper { flex-direction: column; }
+}
+
+/* =========================================================
+   DARK MODE OVERRIDES
+   ========================================================= */
+[data-theme='dark'] {
+  --bg-color: #121212;
+  --card-bg: #1e1e1e;
+  --text-dark: #f0f0f0;
+  --text-light: #aaa;
+  --primary-color: #a06e3b; /* Slightly darker/muted green */
+}
+
+/* Global elements adjusting to dark mode based on classes used in the app */
+[data-theme='dark'] .glass-card,
+[data-theme='dark'] .sidebar,
+[data-theme='dark'] .sidebar-card,
+[data-theme='dark'] .guide-card,
+[data-theme='dark'] .guide-content,
+[data-theme='dark'] .pest-card,
+[data-theme='dark'] .harvest-card,
+[data-theme='dark'] .contact-form,
+[data-theme='dark'] .contact-info,
+[data-theme='dark'] .location-card,
+[data-theme='dark'] .rm-card,
+[data-theme='dark'] .rm-table,
+[data-theme='dark'] .rm-calculator,
+[data-theme='dark'] .resource-modal-body,
+[data-theme='dark'] .info-card {
+  background: var(--card-bg) !important;
+  color: var(--text-dark) !important;
+  border-color: #333 !important;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4) !important;
+}
+
+[data-theme='dark'] h2,
+[data-theme='dark'] h3,
+[data-theme='dark'] h4,
+[data-theme='dark'] .section-title {
+  color: #fff !important;
+  border-bottom-color: #333 !important;
+}
+
+[data-theme='dark'] p,
+[data-theme='dark'] li,
+[data-theme='dark'] .guide-intro {
+  color: var(--text-light) !important;
+}
+
+[data-theme='dark'] .table-header,
+[data-theme='dark'] th {
+  background: #2a2a2a !important;
+  color: #fff !important;
+}
+
+[data-theme='dark'] td,
+[data-theme='dark'] .table-row {
+  border-bottom-color: #333 !important;
+  color: var(--text-dark) !important;
+}
+
+[data-theme='dark'] input,
+[data-theme='dark'] textarea,
+[data-theme='dark'] select {
+  background: #2a2a2a !important;
+  color: #fff !important;
+  border-color: #444 !important;
+}
+
+[data-theme='dark'] .rm-tip {
+  background: #2a2a2a !important;
+  border-left-color: var(--primary-color) !important;
+}
+
+[data-theme='dark'] .nav-item {
+  background: rgba(0, 0, 0, 0.4);
+  color: #ccc;
+}
+
+[data-theme='dark'] .nav-item.active {
+  background: var(--primary-color);
+  color: #fff;
+}
+
+/* =========================================================
+   GUIDE LOADING STYLES
+   ========================================================= */
+.guide-loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+  font-size: 1.2rem;
+  color: var(--primary-color);
+  font-weight: 500;
+  text-align: center;
+  width: 100%;
+}
+
+/* ─── PWA Install Banner ─────────────────────────────────────────────────── */
+.pwa-install-banner {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 95%;
+  max-width: 500px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  border-radius: 20px;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.15);
+  z-index: 10000;
+  animation: bannerSlideUp 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+@keyframes bannerSlideUp {
+  from { opacity: 0; transform: translate(-50%, 20px); }
+  to   { opacity: 1; transform: translate(-50%, 0); }
+}
+
+.pwa-banner-content {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.pwa-mini-logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+}
+
+.pwa-text strong {
+  display: block;
+  font-size: 1rem;
+  color: #111827;
+}
+
+.pwa-text p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #4b5563;
+}
+
+.pwa-banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pwa-btn-install {
+  background: #10b981;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.pwa-btn-install:hover {
+  background: #059669;
+  transform: translateY(-2px);
+}
+
+.pwa-btn-dismiss {
+  background: none;
+  border: none;
+  color: #9ca3af;
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 10px;
+  transition: color 0.2s;
+}
+
+.pwa-btn-dismiss:hover {
+  color: #4b5563;
+}
+
+/* Dark Mode Banner */
+[data-theme='dark'] .pwa-install-banner {
+  background: rgba(17, 24, 39, 0.9);
+  border-color: rgba(16, 185, 129, 0.4);
+}
+
+[data-theme='dark'] .pwa-text strong { color: #f9fafb; }
+[data-theme='dark'] .pwa-text p { color: #9ca3af; }
+[data-theme='dark'] .pwa-btn-dismiss:hover { color: #d1d5db; }
+
+/* Mobile Optimizations */
+@media (max-width: 500px) {
+  .pwa-install-banner {
+    padding: 12px 16px;
+    top: 20px;
+  }
+  .pwa-text p { display: none; }
+  .pwa-mini-logo { width: 40px; height: 40px; }
+}
+
